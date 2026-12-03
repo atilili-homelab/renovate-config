@@ -12,7 +12,7 @@ jobs:
   renovate-validate:
     name: Validate with bot version
     runs-on: podman-nix
-    container: renovate/renovate:44.264.1@sha256:35777dd4aa87beee05ba64c7728a2c5e3c70687fdb654909710bac93c697efd1
+    container: renovate/renovate:45.13.1@sha256:5a2c3aa9acabfc722e9bf5c94e752bdd9ac52d1e22b25716dba3ea6aa5b1abda
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
