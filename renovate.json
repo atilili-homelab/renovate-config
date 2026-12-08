@@ -7,8 +7,10 @@
     {
       "description": "Renovate publie plusieurs versions par jour : une mise à jour par semaine suffit",
       "matchPackageNames": [
-        "renovate/renovate"
+        "renovate/renovate",
+        "renovate"
       ],
+      "groupName": "renovate",
       "schedule": [
         "* 19 * * 5"
       ]

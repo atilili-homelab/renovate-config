@@ -8,8 +8,11 @@ name: Renovate scan
 jobs:
   renovate-scan:
     name: Scan Homelab Repo for updates
-    runs-on: podman-nix
-    container: renovate/renovate:45.15.1@sha256:0d37a781904ab1b7823111381afae912a12b669ea88ef7f63cd52fceb032158e
+    # On the NixOS host, not in the renovate image: postUpgradeTasks run `nix` (write-flake, flake lock)
+    runs-on: nixos
+    env:
+      # renovate: datasource=npm depName=renovate
+      RENOVATE_VERSION: 45.15.1
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -24,4 +27,5 @@ jobs:
           DOCKER_FORGE_MACOPLA_COM_PASSWORD: ${{ secrets.RENOVATE_TOKEN }}
         run: |
           export RENOVATE_GIT_PRIVATE_KEY="$(echo "$KEY_B64" | base64 -d)"
-          renovate
+          nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#git \
+            -c npx --yes "renovate@${RENOVATE_VERSION}"
