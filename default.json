@@ -37,10 +37,10 @@
       "description": "Branche de release nixpkgs lue dans flake.nix : le manager nix lit la ref dans flake.lock et ne peut donc pas la changer (homelab/ops#6)",
       "customType": "regex",
       "managerFilePatterns": [
-        "/(^|/)flake\\.nix$/"
+        "/^flake\\.nix$/"
       ],
       "matchStrings": [
-        "inputs\\.nixpkgs\\.url = \"github:NixOS/nixpkgs/(?<currentValue>nixos-\\d+\\.\\d+)\""
+        "inputs\\.nixpkgs\\.url\\s*=\\s*\"github:NixOS/nixpkgs/(?<currentValue>nixos-\\d+\\.\\d+)\""
       ],
       "depNameTemplate": "nixpkgs",
       "packageNameTemplate": "https://github.com/NixOS/nixpkgs",
@@ -74,7 +74,7 @@
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:[.-]r?(?<build>\\d+))?-ls(?<revision>\\d+)$"
     },
     {
-      "description": "Branche de release nixpkgs : le manager nix échoue (update failure), le manager regex ci-dessus prend le relais",
+      "description": "Branche de release nixpkgs : le manager nix échoue (update failure), le customManager regex nixpkgs prend le relais",
       "matchRepositories": [
         "homelab/**"
       ],
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "description": "Branche de release nixpkgs : reverrouiller flake.lock sur la nouvelle branche, sans automerge (classée minor par le versioning nixpkgs) ; en dernier pour primer sur les règles d'automerge",
+      "description": "Branche de release nixpkgs : reverrouiller flake.lock sur la nouvelle branche, sans automerge (26.05 → 26.11 est classé minor) ; en dernier pour primer sur les règles d'automerge",
       "matchManagers": [
         "custom.regex"
       ],
